@@ -17,72 +17,75 @@ import { store } from './store/redux/store';
 import { TooltipProvider } from '@/components/ui/tooltip';
 import { LoginPage } from './forms/LoginPage';
 
-const router = createBrowserRouter([
-  // Not Found 404 Page => Wildcard Route 404
-  {
-    path: '*',
-    element: <NotFound404 />,
-  },
-
-  {
-    path: '/',
-    element: <MainLayout />,
-    children: [
-      // Root Route
-      {
-        index: true,
-        element: <App />,
-      },
-      // Static Route
-      {
-        path: 'query',
-        element: <QueryParameters />,
-      },
-
-      {
-        path: 'users', // after : => path parameter name
-        element: <UsersPage />,
-      },
-      // Dynamic Route
-      // {
-      //   path: 'users/:id/:name', // after : => path parameter name
-      //   element: <UsersPage />,
-      // },
-      {
-        path: 'users/:id', // after : => path parameter name
-        element: <UserDetails />,
-      },
-    ],
-  },
-
-  {
-    path: 'login',
-    element: <LoginPage />,
-  },
-
-  {
-    path: 'register',
-    element: <SignupForm />,
-  },
-  {
-    path: 'tv',
-    lazy: import('./pages/TheMovieDB'),
-  },
-
-  {
-    path: 'dashboard',
-    // lazy: () => import('./pages/Dashboard'),
-    lazy: async () => {
-      const module = await import('./pages/Dashboard');
-
-      return {
-        Component: module.default,
-        loader: module.loader,
-        ErrorBoundary: module.ErrorBoundary,
-      };
+const router = createBrowserRouter(
+  [
+    // Not Found 404 Page => Wildcard Route 404
+    {
+      path: '*',
+      element: <NotFound404 />,
     },
-  },
-]);
+
+    {
+      path: '/',
+      element: <MainLayout />,
+      children: [
+        // Root Route
+        {
+          index: true,
+          element: <App />,
+        },
+        // Static Route
+        {
+          path: 'query',
+          element: <QueryParameters />,
+        },
+
+        {
+          path: 'users', // after : => path parameter name
+          element: <UsersPage />,
+        },
+        // Dynamic Route
+        // {
+        //   path: 'users/:id/:name', // after : => path parameter name
+        //   element: <UsersPage />,
+        // },
+        {
+          path: 'users/:id', // after : => path parameter name
+          element: <UserDetails />,
+        },
+      ],
+    },
+
+    {
+      path: 'login',
+      element: <LoginPage />,
+    },
+
+    {
+      path: 'register',
+      element: <SignupForm />,
+    },
+    {
+      path: 'tv',
+      lazy: import('./pages/TheMovieDB'),
+    },
+
+    {
+      path: 'dashboard',
+      // lazy: () => import('./pages/Dashboard'),
+      lazy: async () => {
+        const module = await import('./pages/Dashboard');
+
+        return {
+          Component: module.default,
+          loader: module.loader,
+          ErrorBoundary: module.ErrorBoundary,
+        };
+      },
+    },
+  ],
+  { basename: '/lecture-3' },
+);
 
 createRoot(document.getElementById('root')).render(
   // <StrictMode>
